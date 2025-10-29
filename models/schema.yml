@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: payments_clean
+    description: "Cleaned payment transactions with proper data types and Lightdash metrics"
+    meta:
+      lightdash:
+        label: "Payment Transactions"
+    columns:
+      - name: id
+        description: "Unique payment ID"
+        meta:
+          dimension:
+            type: number
+            
+      - name: creation_date
+        description: "Date payment was created"
+        meta:
+          dimension:
+            type: timestamp
+            time_intervals: ['DAY', 'WEEK', 'MONTH', 'YEAR']
+            
+      - name: scheduled_date
+        description: "Date payment is scheduled"
+        meta:
+          dimension:
+            type: timestamp
+            time_intervals: ['DAY', 'WEEK', 'MONTH', 'YEAR']
+            
+      - name: payment_amount
+        description: "Payment amount in dollars"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            total_payment_amount:
+              type: sum
+              label: "Total Payment Amount"
+              description: "Sum of all payment amounts"
+            average_payment_amount:
+              type: average
+              label: "Average Payment"
+              description: "Average payment amount"
+            min_payment:
+              type: min
+              label: "Minimum Payment"
+            max_payment:
+              type: max
+              label: "Maximum Payment"
+              
+      - name: fee_amount
+        description: "Fee charged for payment"
+        meta:
+          dimension:
+            type: number
+          metrics:
+            total_fees:
+              type: sum
+              label: "Total Fees"
+              description: "Sum of all fee amounts"
+            average_fee:
+              type: average
+              label: "Average Fee"
+              
+      - name: customer_name
+        description: "Customer name"
+        meta:
+          dimension:
+            type: string
+            
+      - name: payment_type
+        description: "Type of payment"
+        meta:
+          dimension:
+            type: string
+            label: "Payment Type"
+            
+      - name: channel
+        description: "Payment channel"
+        meta:
+          dimension:
+            type: string
+            label: "Channel"
+            
+      - name: funding_type
+        description: "Type of funding source"
+        meta:
+          dimension:
+            type: string
+            label: "Funding Type"
+            
+      - name: partner_name
+        description: "Partner name"
+        meta:
+          dimension:
+            type: string
+            label: "Partner"
+            
+      - name: scheduled_by
+        description: "Who scheduled the payment"
+        meta:
+          dimension:
+            type: string
+            label: "Scheduled By"
+            
+      - name: first_name
+        description: "Customer first name"
+        meta:
+          dimension:
+            type: string
+            
+      - name: last_name
+        description: "Customer last name"
+        meta:
+          dimension:
+            type: string
+            
+      - name: customer_email
+        description: "Customer email"
+        meta:
+          dimension:
+            type: string
+            
+      - name: bank_name
+        description: "Bank name"
+        meta:
+          dimension:
+            type: string
+            label: "Bank"
+            
+      - name: funding_source
+        description: "Funding source type"
+        meta:
+          dimension:
+            type: string
+            
+      - name: access_mode
+        description: "Access mode"
+        meta:
+          dimension:
+            type: string
+
+    # Add custom metrics at model level
+    meta:
+      metrics:
+        payment_count:
+          type: count
+          label: "Number of Payments"
+          description: "Total count of payment transactions"
+        
+        unique_customers:
+          type: count_distinct
+          sql: ${customer_name}
+          label: "Unique Customers"
+          description: "Count of unique customers"
+          
+        revenue_with_fees:
+          type: number
+          sql: "SUM(${payment_amount} + ${fee_amount})"
+          label: "Total Revenue (with Fees)"
+          description: "Total payment amount plus fees"

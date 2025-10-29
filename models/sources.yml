@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: public
+    database: lightdash_demo
+    schema: public
+    tables:
+      - name: payments_data
+        description: "Raw payment transactions data imported from CSV"
+        columns:
+          - name: id
+            description: "Unique payment identifier"
+          - name: creation_date
+            description: "Date and time when payment was created"
+          - name: scheduled_date
+            description: "Date when payment is scheduled"
+          - name: payment_amount
+            description: "Payment amount"
+          - name: fee_amount
+            description: "Fee charged for payment"
+          - name: customer_name
+            description: "Name of the customer"
+          - name: payment_type
+            description: "Type of payment (One Time, AutoPay, etc)"
+          - name: channel
+            description: "Payment channel"
+          - name: funding_type
+            description: "Type of funding source"
